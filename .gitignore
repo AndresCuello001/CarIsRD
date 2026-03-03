@@ -1,0 +1,14 @@
+**/bin/
+**/obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.db
+*.log
+TestResults/
+playwright-report/
+artifacts/
+App_Data/
+.env
+.env.local
