@@ -1,4 +1,7 @@
+using CarIsRD.Infrastructure;
+
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddSingleton<VehicleStore>();
 
 var app = builder.Build();
 
