@@ -34,3 +34,19 @@ public sealed class VehicleEvent
 }
 
 public sealed class CarIsData { public List<Vehicle> Vehicles { get; set; } = []; }
+
+public sealed record CreateVehicleRequest(string Plate, string Vin, string Make, string Model, int Year, string Color, int Mileage, string OwnerName)
+{
+    public Dictionary<string, string[]> Validate()
+    {
+        var e = new Dictionary<string, string[]>();
+        if (string.IsNullOrWhiteSpace(Plate) || Plate.Trim().Length < 5) e["plate"] = ["La placa debe tener al menos 5 caracteres."];
+        if (string.IsNullOrWhiteSpace(Vin) || Vin.Trim().Length != 17) e["vin"] = ["El VIN debe tener exactamente 17 caracteres."];
+        if (string.IsNullOrWhiteSpace(Make)) e["make"] = ["La marca es requerida."];
+        if (string.IsNullOrWhiteSpace(Model)) e["model"] = ["El modelo es requerido."];
+        if (Year < 1950 || Year > DateTime.Today.Year + 1) e["year"] = ["El año no es válido."];
+        if (Mileage < 0) e["mileage"] = ["El kilometraje no puede ser negativo."];
+        if (string.IsNullOrWhiteSpace(OwnerName)) e["ownerName"] = ["El propietario es requerido."];
+        return e;
+    }
+}
