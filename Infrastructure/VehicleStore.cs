@@ -27,6 +27,21 @@ public sealed class VehicleStore
         finally { _gate.Release(); }
     }
 
+    public async Task<T> MutateAsync<T>(Func<CarIsData, T> action)
+    {
+        await _gate.WaitAsync();
+        try
+        {
+            var data = await LoadAsync();
+            var result = action(data);
+            var temp = _path + ".tmp";
+            await File.WriteAllTextAsync(temp, JsonSerializer.Serialize(data, _json));
+            File.Move(temp, _path, true);
+            return result;
+        }
+        finally { _gate.Release(); }
+    }
+
     private async Task<CarIsData> LoadAsync()
     {
         await using var stream = File.OpenRead(_path);
