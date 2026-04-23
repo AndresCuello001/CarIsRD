@@ -34,6 +34,7 @@ public sealed class VehicleEvent
 }
 
 public sealed class CarIsData { public List<Vehicle> Vehicles { get; set; } = []; }
+public sealed class DomainException(string message) : Exception(message);
 
 public sealed record CreateVehicleRequest(string Plate, string Vin, string Make, string Model, int Year, string Color, int Mileage, string OwnerName)
 {

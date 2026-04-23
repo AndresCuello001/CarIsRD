@@ -31,6 +31,34 @@ app.MapGet("/api/vehicles/{id:guid}", async (Guid id, VehicleStore store) =>
     return vehicle is null ? Results.NotFound(new { message = "Vehículo no encontrado." }) : Results.Ok(vehicle);
 });
 
+app.MapPost("/api/vehicles", async (CreateVehicleRequest request, VehicleStore store) =>
+{
+    var errors = request.Validate();
+    if (errors.Count > 0) return Results.ValidationProblem(errors);
+
+    try
+    {
+        var vehicle = await store.MutateAsync(data =>
+        {
+            if (data.Vehicles.Any(v => v.Plate.Equals(request.Plate.Trim(), StringComparison.OrdinalIgnoreCase)))
+                throw new DomainException("Ya existe un vehículo con esa placa.");
+            if (data.Vehicles.Any(v => v.Vin.Equals(request.Vin.Trim(), StringComparison.OrdinalIgnoreCase)))
+                throw new DomainException("Ya existe un vehículo con ese VIN.");
+            var now = DateTimeOffset.UtcNow;
+            var item = new Vehicle
+            {
+                Id = Guid.NewGuid(), Plate = request.Plate.Trim().ToUpperInvariant(), Vin = request.Vin.Trim().ToUpperInvariant(),
+                Make = request.Make.Trim(), Model = request.Model.Trim(), Year = request.Year, Color = request.Color.Trim(),
+                Mileage = request.Mileage, OwnerName = request.OwnerName.Trim(), Verified = false, CreatedAt = now, UpdatedAt = now
+            };
+            data.Vehicles.Add(item);
+            return item;
+        });
+        return Results.Created($"/api/vehicles/{vehicle.Id}", vehicle);
+    }
+    catch (DomainException ex) { return Results.Conflict(new { message = ex.Message }); }
+});
+
 app.Run();
 
 public partial class Program { }
