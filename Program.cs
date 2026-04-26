@@ -51,6 +51,7 @@ app.MapPost("/api/vehicles", async (CreateVehicleRequest request, VehicleStore s
                 Make = request.Make.Trim(), Model = request.Model.Trim(), Year = request.Year, Color = request.Color.Trim(),
                 Mileage = request.Mileage, OwnerName = request.OwnerName.Trim(), Verified = false, CreatedAt = now, UpdatedAt = now
             };
+            item.Events.Add(new VehicleEvent { Id = Guid.NewGuid(), Type = EventType.Registration, Title = "Vehículo registrado", Description = "Registro inicial creado en CarIs RD.", Date = DateOnly.FromDateTime(DateTime.Today), Provider = "CarIs RD", Mileage = request.Mileage, Verified = true });
             data.Vehicles.Add(item);
             return item;
         });
