@@ -60,6 +60,31 @@ app.MapPost("/api/vehicles", async (CreateVehicleRequest request, VehicleStore s
     catch (DomainException ex) { return Results.Conflict(new { message = ex.Message }); }
 });
 
+app.MapPost("/api/vehicles/{id:guid}/events", async (Guid id, CreateVehicleEventRequest request, VehicleStore store) =>
+{
+    var errors = request.Validate();
+    if (errors.Count > 0) return Results.ValidationProblem(errors);
+    try
+    {
+        var evt = await store.MutateAsync(data =>
+        {
+            var vehicle = data.Vehicles.FirstOrDefault(v => v.Id == id) ?? throw new DomainException("Vehículo no encontrado.");
+            if (request.Mileage < vehicle.Mileage) throw new DomainException("El kilometraje no puede ser menor al registrado actualmente.");
+            var item = new VehicleEvent
+            {
+                Id = Guid.NewGuid(), Type = request.Type, Title = request.Title.Trim(), Description = request.Description.Trim(),
+                Date = request.Date, Provider = request.Provider.Trim(), Mileage = request.Mileage, Cost = request.Cost, Verified = request.Verified
+            };
+            vehicle.Events.Add(item);
+            vehicle.Mileage = Math.Max(vehicle.Mileage, item.Mileage);
+            vehicle.UpdatedAt = DateTimeOffset.UtcNow;
+            return item;
+        });
+        return Results.Created($"/api/vehicles/{id}", evt);
+    }
+    catch (DomainException ex) { return ex.Message.Contains("encontrado") ? Results.NotFound(new { message = ex.Message }) : Results.Conflict(new { message = ex.Message }); }
+});
+
 app.Run();
 
 public partial class Program { }

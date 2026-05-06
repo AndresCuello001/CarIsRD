@@ -51,3 +51,18 @@ public sealed record CreateVehicleRequest(string Plate, string Vin, string Make,
         return e;
     }
 }
+
+public sealed record CreateVehicleEventRequest(EventType Type, string Title, string Description, DateOnly Date, string Provider, int Mileage, decimal? Cost, bool Verified)
+{
+    public Dictionary<string, string[]> Validate()
+    {
+        var e = new Dictionary<string, string[]>();
+        if (string.IsNullOrWhiteSpace(Title)) e["title"] = ["El título es requerido."];
+        if (string.IsNullOrWhiteSpace(Description)) e["description"] = ["La descripción es requerida."];
+        if (Date > DateOnly.FromDateTime(DateTime.Today)) e["date"] = ["La fecha no puede estar en el futuro."];
+        if (string.IsNullOrWhiteSpace(Provider)) e["provider"] = ["El proveedor es requerido."];
+        if (Mileage < 0) e["mileage"] = ["El kilometraje no puede ser negativo."];
+        if (Cost < 0) e["cost"] = ["El costo no puede ser negativo."];
+        return e;
+    }
+}
