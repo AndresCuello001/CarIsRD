@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using CarIsRD.Domain;
 
 namespace CarIsRD.Infrastructure;
@@ -9,7 +10,8 @@ public sealed class VehicleStore
     private readonly SemaphoreSlim _gate = new(1, 1);
     private readonly JsonSerializerOptions _json = new(JsonSerializerDefaults.Web)
     {
-        WriteIndented = true
+        WriteIndented = true,
+        Converters = { new JsonStringEnumConverter() }
     };
 
     public VehicleStore(IWebHostEnvironment env)

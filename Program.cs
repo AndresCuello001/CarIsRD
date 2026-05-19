@@ -1,7 +1,10 @@
+using System.Text.Json.Serialization;
 using CarIsRD.Domain;
 using CarIsRD.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.ConfigureHttpJsonOptions(options =>
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false)));
 builder.Services.AddSingleton<VehicleStore>();
 builder.Services.AddProblemDetails();
 
