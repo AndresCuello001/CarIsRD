@@ -13,6 +13,21 @@ app.UseExceptionHandler();
 
 app.MapGet("/api/health", () => Results.Ok(new { status = "healthy", product = "CarIs RD", utc = DateTimeOffset.UtcNow }));
 
+app.MapGet("/api/dashboard", async (VehicleStore store) =>
+{
+    var data = await store.ReadAsync();
+    var events = data.Vehicles.SelectMany(v => v.Events).ToList();
+    return Results.Ok(new
+    {
+        vehicles = data.Vehicles.Count,
+        verified = data.Vehicles.Count(v => v.Verified),
+        incidents = events.Count(e => e.Type is EventType.Incident or EventType.Claim),
+        records = events.Count,
+        recent = events.OrderByDescending(e => e.Date).Take(5)
+            .Select(e => new { e.Id, e.Type, e.Title, e.Date, e.Provider, vehicle = data.Vehicles.First(v => v.Events.Any(x => x.Id == e.Id)).DisplayName })
+    });
+});
+
 app.MapGet("/api/vehicles", async (string? query, VehicleStore store) =>
 {
     var data = await store.ReadAsync();
