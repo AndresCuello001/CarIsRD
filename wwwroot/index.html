@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   CarIs RD · Historial vehicular
+  </title>
+  <link href="styles.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <div class="shell">
+   <aside class="sidebar">
+    <div class="brand">
+     <div class="brandmark">
+      C
+     </div>
+     <div>
+      CarIs RD
+      <div class="muted" style="font-size:12px;font-weight:500">
+       Confianza antes de comprar
+      </div>
+     </div>
+    </div>
+    <nav class="nav">
+     <button class="active" data-view="dashboard">
+      Resumen
+     </button>
+    </nav>
+    <div class="side-note">
+     MVP de portafolio · ASP.NET Core 8 · API REST · persistencia JSON
+    </div>
+   </aside>
+   <main class="main">
+    <section class="view active" id="dashboard">
+     <div class="topbar">
+      <div>
+       <div class="eyebrow">
+        Panel operativo
+       </div>
+       <h1>
+        Historial vehicular confiable
+       </h1>
+      </div>
+      <button class="button" data-open="vehicleModal">
+       + Registrar vehículo
+      </button>
+     </div>
+     <div class="grid metrics" id="metrics">
+     </div>
+     <div class="grid content-grid">
+      <div class="panel">
+       <div class="panel-head">
+        <h2>
+         Vehículos recientes
+        </h2>
+        <button class="button secondary" data-go="vehicles">
+         Ver todos
+        </button>
+       </div>
+       <div class="vehicle-list" id="recentVehicles">
+       </div>
+      </div>
+      <div class="panel">
+       <div class="panel-head">
+        <h2>
+         Actividad reciente
+        </h2>
+       </div>
+       <div class="timeline" id="recentEvents">
+       </div>
+      </div>
+     </div>
+    </section>
+   </main>
+  </div>
+  <div aria-live="polite" class="toast" id="toast" role="status">
+  </div>
+  <script src="app.js">
+  </script>
+ </body>
+</html>
