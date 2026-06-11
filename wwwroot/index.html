@@ -26,6 +26,9 @@
      <button class="active" data-view="dashboard">
       Resumen
      </button>
+     <button data-view="vehicles">
+      Vehículos
+     </button>
     </nav>
     <div class="side-note">
      MVP de portafolio · ASP.NET Core 8 · API REST · persistencia JSON
@@ -69,6 +72,31 @@
        </div>
        <div class="timeline" id="recentEvents">
        </div>
+      </div>
+     </div>
+    </section>
+    <section class="view" id="vehicles">
+     <div class="topbar">
+      <div>
+       <div class="eyebrow">
+        Búsqueda inteligente
+       </div>
+       <h1>
+        Vehículos registrados
+       </h1>
+      </div>
+      <button class="button" data-open="vehicleModal">
+       + Nuevo
+      </button>
+     </div>
+     <div class="panel">
+      <div class="searchbox">
+       <input id="searchInput" placeholder="Buscar por placa, VIN, marca o modelo"/>
+       <button class="button" id="searchBtn">
+        Buscar
+       </button>
+      </div>
+      <div class="vehicle-list" id="vehicleResults" style="margin-top:18px">
       </div>
      </div>
     </section>

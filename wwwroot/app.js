@@ -119,4 +119,21 @@ async function loadDashboard() {
         : '<div class="empty">Sin actividad.</div>';
 }
 
+async function search() {
+    const query = encodeURIComponent($('#searchInput').value);
+    const vehicles = await api(`/api/vehicles?query=${query}`);
+
+    $('#vehicleResults').innerHTML = vehicles.length
+        ? vehicles.map(vehicleCard).join('')
+        : '<div class="empty">No encontramos coincidencias.</div>';
+
+    wireVehicleCards();
+}
+
+$('#searchBtn').addEventListener('click', search);
+$('#searchInput').addEventListener('keydown', event => {
+    if (event.key === 'Enter') search();
+});
+
 loadDashboard();
+search();
