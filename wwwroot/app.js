@@ -130,6 +130,54 @@ async function search() {
     wireVehicleCards();
 }
 
+async function loadDetail(id) {
+    selectedId = id;
+    const vehicle = await api(`/api/vehicles/${id}`);
+
+    $('#detailTitle').textContent = `${vehicle.year} ${vehicle.make} ${vehicle.model}`;
+    $('#addEventBtn').disabled = false;
+    $('#detailContent').className = '';
+
+    const timeline = [...vehicle.events]
+        .sort((left, right) => right.date.localeCompare(left.date))
+        .map(event => `
+            <div class="timeline-item">
+                <div style="display:flex;justify-content:space-between;gap:10px">
+                    <strong>${escapeHtml(event.title)}</strong>
+                    <span class="badge ${event.verified ? '' : 'warn'}">${escapeHtml(event.type)}</span>
+                </div>
+                <p>${escapeHtml(event.description)}</p>
+                <div class="muted">
+                    ${date(event.date)} · ${escapeHtml(event.provider)} ·
+                    ${event.mileage.toLocaleString()} km · ${money(event.cost)}
+                </div>
+            </div>`)
+        .join('');
+
+    $('#detailContent').innerHTML = `
+        <div class="detail-hero">
+            <div>
+                <div class="plate">${escapeHtml(vehicle.plate)}</div>
+                <h2>${escapeHtml(vehicle.vin)}</h2>
+                <div class="muted">
+                    ${escapeHtml(vehicle.ownerName)} · ${escapeHtml(vehicle.color)} · ${vehicle.mileage.toLocaleString()} km
+                </div>
+            </div>
+            <span class="badge ${vehicle.verified ? '' : 'warn'}">
+                ${vehicle.verified ? 'Expediente verificado' : 'Validación pendiente'}
+            </span>
+        </div>
+        <div class="panel">
+            <div class="panel-head">
+                <h2>Línea de tiempo</h2>
+                <span class="muted">${vehicle.events.length} registros</span>
+            </div>
+            <div class="timeline">${timeline}</div>
+        </div>`;
+
+    showView('detail');
+}
+
 $('#searchBtn').addEventListener('click', search);
 $('#searchInput').addEventListener('keydown', event => {
     if (event.key === 'Enter') search();

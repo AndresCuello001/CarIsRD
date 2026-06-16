@@ -29,6 +29,9 @@
      <button data-view="vehicles">
       Vehículos
      </button>
+     <button data-view="detail">
+      Historial seleccionado
+     </button>
     </nav>
     <div class="side-note">
      MVP de portafolio · ASP.NET Core 8 · API REST · persistencia JSON
@@ -98,6 +101,24 @@
       </div>
       <div class="vehicle-list" id="vehicleResults" style="margin-top:18px">
       </div>
+     </div>
+    </section>
+    <section class="view" id="detail">
+     <div class="topbar">
+      <div>
+       <div class="eyebrow">
+        Expediente digital
+       </div>
+       <h1 id="detailTitle">
+        Selecciona un vehículo
+       </h1>
+      </div>
+      <button class="button" disabled="" id="addEventBtn">
+       + Agregar evento
+      </button>
+     </div>
+     <div class="empty" id="detailContent">
+      Abre un vehículo desde el listado para consultar su línea de tiempo.
      </div>
     </section>
    </main>
