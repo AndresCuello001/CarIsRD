@@ -183,5 +183,24 @@ $('#searchInput').addEventListener('keydown', event => {
     if (event.key === 'Enter') search();
 });
 
+$('#vehicleForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const form = new FormData(event.target);
+    const body = Object.fromEntries(form);
+    body.year = Number(body.year);
+    body.mileage = Number(body.mileage);
+
+    try {
+        await api('/api/vehicles', { method: 'POST', body: JSON.stringify(body) });
+        event.target.reset();
+        $('#vehicleModal').classList.remove('open');
+        toast('Vehículo registrado correctamente.');
+        await loadDashboard();
+        await search();
+    } catch (error) {
+        toast(error.message);
+    }
+});
+
 loadDashboard();
 search();

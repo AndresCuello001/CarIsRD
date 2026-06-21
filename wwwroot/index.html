@@ -123,6 +123,76 @@
     </section>
    </main>
   </div>
+  <div class="modal" id="vehicleModal">
+   <div class="modal-card">
+    <div class="panel-head">
+     <h2>
+      Registrar vehículo
+     </h2>
+     <button aria-label="Cerrar ventana" class="button secondary" data-close="" type="button">
+      ×
+     </button>
+    </div>
+    <form class="grid two-col" id="vehicleForm">
+     <div class="field">
+      <label>
+       Placa
+      </label>
+      <input name="plate" placeholder="A123456" required=""/>
+     </div>
+     <div class="field">
+      <label>
+       VIN (17 caracteres)
+      </label>
+      <input maxlength="17" name="vin" placeholder="JT2MA70L0H0123456" required=""/>
+     </div>
+     <div class="field">
+      <label>
+       Marca
+      </label>
+      <input name="make" required=""/>
+     </div>
+     <div class="field">
+      <label>
+       Modelo
+      </label>
+      <input name="model" required=""/>
+     </div>
+     <div class="field">
+      <label>
+       Año
+      </label>
+      <input min="1950" name="year" required="" type="number"/>
+     </div>
+     <div class="field">
+      <label>
+       Color
+      </label>
+      <input name="color" required=""/>
+     </div>
+     <div class="field">
+      <label>
+       Kilometraje
+      </label>
+      <input min="0" name="mileage" required="" type="number"/>
+     </div>
+     <div class="field">
+      <label>
+       Propietario
+      </label>
+      <input name="ownerName" required=""/>
+     </div>
+     <div class="modal-actions span2">
+      <button class="button secondary" data-close="" type="button">
+       Cancelar
+      </button>
+      <button class="button">
+       Guardar vehículo
+      </button>
+     </div>
+    </form>
+   </div>
+  </div>
   <div aria-live="polite" class="toast" id="toast" role="status">
   </div>
   <script src="app.js">
