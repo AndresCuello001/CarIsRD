@@ -193,6 +193,95 @@
     </form>
    </div>
   </div>
+  <div class="modal" id="eventModal">
+   <div class="modal-card">
+    <div class="panel-head">
+     <h2>
+      Agregar evento al historial
+     </h2>
+     <button aria-label="Cerrar ventana" class="button secondary" data-close="" type="button">
+      ×
+     </button>
+    </div>
+    <form class="grid two-col" id="eventForm">
+     <div class="field">
+      <label>
+       Tipo
+      </label>
+      <select name="type">
+       <option>
+        Maintenance
+       </option>
+       <option>
+        Inspection
+       </option>
+       <option>
+        Insurance
+       </option>
+       <option>
+        Claim
+       </option>
+       <option>
+        Incident
+       </option>
+       <option>
+        Ownership
+       </option>
+      </select>
+     </div>
+     <div class="field">
+      <label>
+       Fecha
+      </label>
+      <input name="date" required="" type="date"/>
+     </div>
+     <div class="field span2">
+      <label>
+       Título
+      </label>
+      <input name="title" required=""/>
+     </div>
+     <div class="field span2">
+      <label>
+       Descripción
+      </label>
+      <textarea name="description" required="" rows="3"></textarea>
+     </div>
+     <div class="field">
+      <label>
+       Proveedor
+      </label>
+      <input name="provider" required=""/>
+     </div>
+     <div class="field">
+      <label>
+       Kilometraje
+      </label>
+      <input min="0" name="mileage" required="" type="number"/>
+     </div>
+     <div class="field">
+      <label>
+       Costo (RD$)
+      </label>
+      <input min="0" name="cost" step="0.01" type="number"/>
+     </div>
+     <div class="field">
+      <label>
+       <input name="verified" type="checkbox"/>
+       Evidencia verificada
+      </label>
+     </div>
+     <div class="modal-actions span2">
+      <button class="button secondary" data-close="" type="button">
+       Cancelar
+      </button>
+      <button class="button">
+       Agregar evento
+      </button>
+     </div>
+    </form>
+   </div>
+  </div>
   <div aria-live="polite" class="toast" id="toast" role="status">
   </div>
   <script src="app.js">

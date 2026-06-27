@@ -182,6 +182,7 @@ $('#searchBtn').addEventListener('click', search);
 $('#searchInput').addEventListener('keydown', event => {
     if (event.key === 'Enter') search();
 });
+$('#addEventBtn').addEventListener('click', () => $('#eventModal').classList.add('open'));
 
 $('#vehicleForm').addEventListener('submit', async event => {
     event.preventDefault();
@@ -197,6 +198,29 @@ $('#vehicleForm').addEventListener('submit', async event => {
         toast('Vehículo registrado correctamente.');
         await loadDashboard();
         await search();
+    } catch (error) {
+        toast(error.message);
+    }
+});
+
+$('#eventForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const form = new FormData(event.target);
+    const body = Object.fromEntries(form);
+    body.mileage = Number(body.mileage);
+    body.cost = body.cost ? Number(body.cost) : null;
+    body.verified = form.has('verified');
+
+    try {
+        await api(`/api/vehicles/${selectedId}/events`, {
+            method: 'POST',
+            body: JSON.stringify(body)
+        });
+        event.target.reset();
+        $('#eventModal').classList.remove('open');
+        toast('Evento agregado al historial.');
+        await loadDetail(selectedId);
+        await loadDashboard();
     } catch (error) {
         toast(error.message);
     }
