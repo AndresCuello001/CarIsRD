@@ -107,6 +107,7 @@ app.MapPost("/api/vehicles/{id:guid}/events", async (Guid id, CreateVehicleEvent
     catch (DomainException ex) { return ex.Message.Contains("encontrado") ? Results.NotFound(new { message = ex.Message }) : Results.Conflict(new { message = ex.Message }); }
 });
 
+app.MapFallbackToFile("index.html");
 app.Run();
 
 public partial class Program { }
