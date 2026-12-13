@@ -1,7 +1,5 @@
 # CarIs RD — Verifiable Vehicle History
 
-![CarIs RD dashboard](docs/screenshots/dashboard.png)
-
 A vehicle history platform for the Dominican used-car market. Every vehicle gets a
 chronological, source-attributed record of maintenance, inspections, insurance
 policies, claims, incidents and ownership changes — so a buyer can review a car's
@@ -128,11 +126,18 @@ docker run -p 8080:8080 -v "$(pwd)/App_Data:/app/App_Data" caris-rd
 
 The image listens on `8080`. Mount `/app/App_Data` to keep data across restarts.
 
-### Static UI preview
+### Dashboard design
 
-`docs/ui-preview.html` opens directly in a browser and renders the interface against
-in-memory fixtures. It exists to inspect the design without running the backend; it
-exercises no real persistence and no business rules.
+The running application uses **Registro confiable**. The [design system](DESIGN.md)
+documents its tokens, components, responsive layout and accessibility behavior.
+Open the dashboard proposals locally to compare their layouts with sample data.
+
+- [Registro confiable](docs/proposals/dashboard-registro-confiable.html)
+- [Centro operativo](docs/proposals/dashboard-centro-operativo.html)
+- [Expediente editorial](docs/proposals/dashboard-expediente-editorial.html)
+
+The [original dashboard screenshot](docs/screenshots/dashboard.png) and the
+[original static UI preview](docs/ui-preview.html) document the earlier interface.
 
 ## Configuration
 
@@ -172,12 +177,15 @@ CarIsRD/
 ├── wwwroot/
 │   ├── index.html             Application shell — dashboard, search, vehicle file
 │   ├── app.js                 API client, rendering and form handling
-│   └── styles.css             Responsive layout from 320px
+│   ├── styles.css             Responsive layout from 320px
+│   └── assets/fonts/          Locally hosted Archivo font and license
 ├── docs/
-│   ├── screenshots/           Captures of the running application
-│   └── ui-preview.html        Static design preview with fixture data
+│   ├── proposals/             Dashboard design proposals
+│   ├── screenshots/           Original application captures
+│   └── ui-preview.html        Original static preview with fixture data
 ├── Program.cs                 Service registration and endpoint definitions
 ├── Dockerfile                 Multi-stage SDK → ASP.NET runtime build
+├── DESIGN.md                  Design system (Spanish)
 ├── REQUIREMENTS.md            Product vision, business rules, acceptance criteria (Spanish)
 └── DEPLOYMENT.md              Container, persistence and custom-domain notes (Spanish)
 ```
