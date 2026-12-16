@@ -553,8 +553,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--focus); outline:
 
 @media (max-width: 390px) {
   .brand-copy > span { display: none; }
-  .nav-item { padding-inline: 11px; }
-  .nav-item .od-icon { --od-icon-size: 18px; }
+  .nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nav-item { justify-content: center; padding-inline: 6px; font-size: 14px; }
+  .nav-item .od-icon { display: none; }
   h1 { font-size: 29px; }
   .modal-actions { grid-template-columns: minmax(0, 1fr); }
 }
