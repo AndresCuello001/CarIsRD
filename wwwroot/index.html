@@ -1,291 +1,262 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width,initial-scale=1" name="viewport"/>
-  <title>
-   CarIs RD · Historial vehicular
-  </title>
-  <link href="styles.css" rel="stylesheet"/>
- </head>
- <body>
-  <div class="shell">
-   <aside class="sidebar">
-    <div class="brand">
-     <div class="brandmark">
-      C
-     </div>
-     <div>
-      CarIs RD
-      <div class="muted" style="font-size:12px;font-weight:500">
-       Confianza antes de comprar
-      </div>
-     </div>
-    </div>
-    <nav class="nav">
-     <button class="active" data-view="dashboard">
-      Resumen
-     </button>
-     <button data-view="vehicles">
-      Vehículos
-     </button>
-     <button data-view="detail">
-      Historial seleccionado
-     </button>
-    </nav>
-    <div class="side-note">
-     MVP de portafolio · ASP.NET Core 8 · API REST · persistencia JSON
-    </div>
-   </aside>
-   <main class="main">
-    <section class="view active" id="dashboard">
-     <div class="topbar">
-      <div>
-       <div class="eyebrow">
-        Panel operativo
-       </div>
-       <h1>
-        Historial vehicular confiable
-       </h1>
-      </div>
-      <button class="button" data-open="vehicleModal">
-       + Registrar vehículo
-      </button>
-     </div>
-     <div class="grid metrics" id="metrics">
-     </div>
-     <div class="grid content-grid">
-      <div class="panel">
-       <div class="panel-head">
-        <h2>
-         Vehículos recientes
-        </h2>
-        <button class="button secondary" data-go="vehicles">
-         Ver todos
-        </button>
-       </div>
-       <div class="vehicle-list" id="recentVehicles">
-       </div>
-      </div>
-      <div class="panel">
-       <div class="panel-head">
-        <h2>
-         Actividad reciente
-        </h2>
-       </div>
-       <div class="timeline" id="recentEvents">
-       </div>
-      </div>
-     </div>
-    </section>
-    <section class="view" id="vehicles">
-     <div class="topbar">
-      <div>
-       <div class="eyebrow">
-        Búsqueda inteligente
-       </div>
-       <h1>
-        Vehículos registrados
-       </h1>
-      </div>
-      <button class="button" data-open="vehicleModal">
-       + Nuevo
-      </button>
-     </div>
-     <div class="panel">
-      <div class="searchbox">
-       <input id="searchInput" placeholder="Buscar por placa, VIN, marca o modelo"/>
-       <button class="button" id="searchBtn">
-        Buscar
-       </button>
-      </div>
-      <div class="vehicle-list" id="vehicleResults" style="margin-top:18px">
-      </div>
-     </div>
-    </section>
-    <section class="view" id="detail">
-     <div class="topbar">
-      <div>
-       <div class="eyebrow">
-        Expediente digital
-       </div>
-       <h1 id="detailTitle">
-        Selecciona un vehículo
-       </h1>
-      </div>
-      <button class="button" disabled="" id="addEventBtn">
-       + Agregar evento
-      </button>
-     </div>
-     <div class="empty" id="detailContent">
-      Abre un vehículo desde el listado para consultar su línea de tiempo.
-     </div>
-    </section>
-   </main>
-  </div>
-  <div class="modal" id="vehicleModal">
-   <div class="modal-card">
-    <div class="panel-head">
-     <h2>
-      Registrar vehículo
-     </h2>
-     <button aria-label="Cerrar ventana" class="button secondary" data-close="" type="button">
-      ×
-     </button>
-    </div>
-    <form class="grid two-col" id="vehicleForm">
-     <div class="field">
-      <label>
-       Placa
-      </label>
-      <input name="plate" placeholder="A123456" required=""/>
-     </div>
-     <div class="field">
-      <label>
-       VIN (17 caracteres)
-      </label>
-      <input maxlength="17" name="vin" placeholder="JT2MA70L0H0123456" required=""/>
-     </div>
-     <div class="field">
-      <label>
-       Marca
-      </label>
-      <input name="make" required=""/>
-     </div>
-     <div class="field">
-      <label>
-       Modelo
-      </label>
-      <input name="model" required=""/>
-     </div>
-     <div class="field">
-      <label>
-       Año
-      </label>
-      <input min="1950" name="year" required="" type="number"/>
-     </div>
-     <div class="field">
-      <label>
-       Color
-      </label>
-      <input name="color" required=""/>
-     </div>
-     <div class="field">
-      <label>
-       Kilometraje
-      </label>
-      <input min="0" name="mileage" required="" type="number"/>
-     </div>
-     <div class="field">
-      <label>
-       Propietario
-      </label>
-      <input name="ownerName" required=""/>
-     </div>
-     <div class="modal-actions span2">
-      <button class="button secondary" data-close="" type="button">
-       Cancelar
-      </button>
-      <button class="button">
-       Guardar vehículo
-      </button>
-     </div>
-    </form>
-   </div>
-  </div>
-  <div class="modal" id="eventModal">
-   <div class="modal-card">
-    <div class="panel-head">
-     <h2>
-      Agregar evento al historial
-     </h2>
-     <button aria-label="Cerrar ventana" class="button secondary" data-close="" type="button">
-      ×
-     </button>
-    </div>
-    <form class="grid two-col" id="eventForm">
-     <div class="field">
-      <label>
-       Tipo
-      </label>
-      <select name="type">
-       <option>
-        Maintenance
-       </option>
-       <option>
-        Inspection
-       </option>
-       <option>
-        Insurance
-       </option>
-       <option>
-        Claim
-       </option>
-       <option>
-        Incident
-       </option>
-       <option>
-        Ownership
-       </option>
-      </select>
-     </div>
-     <div class="field">
-      <label>
-       Fecha
-      </label>
-      <input name="date" required="" type="date"/>
-     </div>
-     <div class="field span2">
-      <label>
-       Título
-      </label>
-      <input name="title" required=""/>
-     </div>
-     <div class="field span2">
-      <label>
-       Descripción
-      </label>
-      <textarea name="description" required="" rows="3"></textarea>
-     </div>
-     <div class="field">
-      <label>
-       Proveedor
-      </label>
-      <input name="provider" required=""/>
-     </div>
-     <div class="field">
-      <label>
-       Kilometraje
-      </label>
-      <input min="0" name="mileage" required="" type="number"/>
-     </div>
-     <div class="field">
-      <label>
-       Costo (RD$)
-      </label>
-      <input min="0" name="cost" step="0.01" type="number"/>
-     </div>
-     <div class="field">
-      <label>
-       <input name="verified" type="checkbox"/>
-       Evidencia verificada
-      </label>
-     </div>
-     <div class="modal-actions span2">
-      <button class="button secondary" data-close="" type="button">
-       Cancelar
-      </button>
-      <button class="button">
-       Agregar evento
-      </button>
-     </div>
-    </form>
-   </div>
-  </div>
-  <div aria-live="polite" class="toast" id="toast" role="status">
-  </div>
-  <script src="app.js">
-  </script>
- </body>
-</html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2942">
+  <title>CarIs RD · Historial vehicular confiable</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
 
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <div class="brand" aria-label="CarIs RD">
+        <span class="brandmark" aria-hidden="true">C</span>
+        <span class="brand-copy">
+          <strong>CarIs RD</strong>
+          <span>Confianza antes de comprar</span>
+        </span>
+      </div>
+
+      <nav class="nav" aria-label="Secciones">
+        <button class="nav-item active" type="button" data-view="dashboard" aria-current="page">
+          <svg class="od-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6v-9h-6v9Zm0-16v4h6V4h-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span>Resumen</span>
+        </button>
+        <button class="nav-item" type="button" data-view="vehicles">
+          <svg class="od-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 17h14M6.5 17v2m11-2v2M4 13l1.6-5.2A2.5 2.5 0 0 1 8 6h8a2.5 2.5 0 0 1 2.4 1.8L20 13v4H4v-4Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 13h.01M17 13h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <span>Vehículos</span>
+        </button>
+        <button class="nav-item" type="button" data-view="detail">
+          <svg class="od-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.5h8l3 3V20.5H7v-17Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 3.5v3h3M10 11h5m-5 4h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Expediente</span>
+        </button>
+      </nav>
+
+      <div class="trust-note">
+        <svg class="od-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 7 3v5c0 4.6-2.9 8.1-7 10-4.1-1.9-7-5.4-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Modo demo. El estado de verificación es informativo.</span>
+      </div>
+    </aside>
+
+    <main class="main" id="main-content" tabindex="-1">
+      <section class="view active" id="dashboard" aria-labelledby="dashboard-title">
+        <header class="page-head">
+          <div class="page-heading">
+            <span class="eyebrow">Panel operativo</span>
+            <h1 id="dashboard-title">Historial vehicular confiable</h1>
+            <p>Consulta el estado de los expedientes y la actividad registrada.</p>
+          </div>
+          <button class="button primary" type="button" data-open="vehicleModal">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Registrar vehículo</span>
+          </button>
+        </header>
+
+        <section class="metrics" id="metrics" aria-label="Indicadores principales" aria-live="polite"></section>
+
+        <div class="content-grid">
+          <section class="panel" aria-labelledby="recent-vehicles-title">
+            <div class="panel-head">
+              <div>
+                <span class="section-kicker">Expedientes</span>
+                <h2 id="recent-vehicles-title">Vehículos recientes</h2>
+              </div>
+              <button class="button quiet" type="button" data-go="vehicles">
+                <span>Ver todos</span>
+                <svg class="od-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <div class="vehicle-list" id="recentVehicles" aria-live="polite"></div>
+          </section>
+
+          <section class="panel activity-panel" aria-labelledby="recent-events-title">
+            <div class="panel-head">
+              <div>
+                <span class="section-kicker">Trazabilidad</span>
+                <h2 id="recent-events-title">Actividad reciente</h2>
+              </div>
+            </div>
+            <div class="timeline" id="recentEvents" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="vehicles" aria-labelledby="vehicles-title" hidden>
+        <header class="page-head">
+          <div class="page-heading">
+            <span class="eyebrow">Consulta de expedientes</span>
+            <h1 id="vehicles-title">Vehículos registrados</h1>
+            <p>Busca por placa, VIN, marca o modelo.</p>
+          </div>
+          <button class="button primary" type="button" data-open="vehicleModal">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Nuevo vehículo</span>
+          </button>
+        </header>
+
+        <section class="panel search-panel" aria-labelledby="search-title">
+          <div class="panel-head search-heading">
+            <div>
+              <span class="section-kicker">Búsqueda inteligente</span>
+              <h2 id="search-title">Encontrar un expediente</h2>
+            </div>
+          </div>
+          <form class="searchbox" id="searchForm" role="search">
+            <div class="search-field">
+              <label for="searchInput">Placa, VIN, marca o modelo</label>
+              <div class="input-with-icon">
+                <svg class="od-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <input id="searchInput" name="query" autocomplete="off" placeholder="Ej. A123456 o Toyota Supra">
+              </div>
+            </div>
+            <button class="button primary search-button" id="searchBtn" type="submit">Buscar</button>
+          </form>
+          <div class="vehicle-list results-list" id="vehicleResults" aria-live="polite"></div>
+        </section>
+      </section>
+
+      <section class="view" id="detail" aria-labelledby="detailTitle" hidden>
+        <header class="page-head">
+          <div class="page-heading">
+            <span class="eyebrow">Expediente digital</span>
+            <h1 id="detailTitle">Selecciona un vehículo</h1>
+            <p>Revisa su identidad, procedencia y línea de tiempo completa.</p>
+          </div>
+          <button class="button primary" id="addEventBtn" type="button" disabled>
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Agregar evento</span>
+          </button>
+        </header>
+        <div class="empty-state" id="detailContent">
+          <svg class="empty-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="13" y="9" width="38" height="46" rx="4" stroke="currentColor" stroke-width="2"/><path d="M22 23h20M22 32h20M22 41h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <h2>No hay un expediente seleccionado</h2>
+          <p>Abre un vehículo desde el listado para consultar su historial.</p>
+          <button class="button secondary" type="button" data-go="vehicles">Explorar vehículos</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="vehicleModal" role="dialog" aria-modal="true" aria-labelledby="vehicle-modal-title" hidden>
+    <div class="modal-card" tabindex="-1">
+      <div class="modal-head">
+        <div>
+          <span class="section-kicker">Nuevo expediente</span>
+          <h2 id="vehicle-modal-title">Registrar vehículo</h2>
+          <p>Completa la identidad y lectura actual del vehículo.</p>
+        </div>
+        <button class="icon-button" aria-label="Cerrar registro de vehículo" data-close type="button">
+          <svg class="od-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <form class="form-grid" id="vehicleForm" novalidate>
+        <div class="form-alert span2" id="vehicleFormError" role="alert" tabindex="-1" hidden></div>
+        <div class="field">
+          <label for="vehiclePlate">Placa <span aria-hidden="true">*</span></label>
+          <input id="vehiclePlate" name="plate" autocomplete="off" placeholder="A123456" required>
+        </div>
+        <div class="field">
+          <label for="vehicleVin">VIN <span aria-hidden="true">*</span></label>
+          <input id="vehicleVin" name="vin" autocomplete="off" maxlength="17" minlength="17" placeholder="JT2MA70L0H0123456" aria-describedby="vinHelp" required>
+          <span class="field-help" id="vinHelp">Debe contener exactamente 17 caracteres.</span>
+        </div>
+        <div class="field">
+          <label for="vehicleMake">Marca <span aria-hidden="true">*</span></label>
+          <input id="vehicleMake" name="make" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="vehicleModel">Modelo <span aria-hidden="true">*</span></label>
+          <input id="vehicleModel" name="model" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="vehicleYear">Año <span aria-hidden="true">*</span></label>
+          <input id="vehicleYear" name="year" type="number" min="1950" inputmode="numeric" required>
+        </div>
+        <div class="field">
+          <label for="vehicleColor">Color <span aria-hidden="true">*</span></label>
+          <input id="vehicleColor" name="color" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="vehicleMileage">Kilometraje <span aria-hidden="true">*</span></label>
+          <input id="vehicleMileage" name="mileage" type="number" min="0" inputmode="numeric" required>
+        </div>
+        <div class="field">
+          <label for="vehicleOwner">Propietario <span aria-hidden="true">*</span></label>
+          <input id="vehicleOwner" name="ownerName" autocomplete="name" required>
+        </div>
+        <div class="modal-actions span2">
+          <button class="button secondary" data-close type="button">Cancelar</button>
+          <button class="button primary" type="submit">Guardar vehículo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" hidden>
+    <div class="modal-card" tabindex="-1">
+      <div class="modal-head">
+        <div>
+          <span class="section-kicker">Registro de eventos</span>
+          <h2 id="event-modal-title">Agregar evento</h2>
+          <p>Registra la fuente, fecha y kilometraje del evento.</p>
+        </div>
+        <button class="icon-button" aria-label="Cerrar registro de evento" data-close type="button">
+          <svg class="od-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <form class="form-grid" id="eventForm" novalidate>
+        <div class="form-alert span2" id="eventFormError" role="alert" tabindex="-1" hidden></div>
+        <div class="field">
+          <label for="eventType">Tipo <span aria-hidden="true">*</span></label>
+          <select id="eventType" name="type" required>
+            <option value="Maintenance">Mantenimiento</option>
+            <option value="Inspection">Inspección</option>
+            <option value="Insurance">Seguro</option>
+            <option value="Claim">Reclamación</option>
+            <option value="Incident">Incidente</option>
+            <option value="Ownership">Cambio de propietario</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="eventDate">Fecha <span aria-hidden="true">*</span></label>
+          <input id="eventDate" name="date" type="date" required>
+        </div>
+        <div class="field span2">
+          <label for="eventTitle">Título <span aria-hidden="true">*</span></label>
+          <input id="eventTitle" name="title" required>
+        </div>
+        <div class="field span2">
+          <label for="eventDescription">Descripción <span aria-hidden="true">*</span></label>
+          <textarea id="eventDescription" name="description" rows="3" required></textarea>
+        </div>
+        <div class="field">
+          <label for="eventProvider">Proveedor <span aria-hidden="true">*</span></label>
+          <input id="eventProvider" name="provider" autocomplete="organization" required>
+        </div>
+        <div class="field">
+          <label for="eventMileage">Kilometraje <span aria-hidden="true">*</span></label>
+          <input id="eventMileage" name="mileage" type="number" min="0" inputmode="numeric" required>
+        </div>
+        <div class="field">
+          <label for="eventCost">Costo (RD$)</label>
+          <input id="eventCost" name="cost" type="number" min="0" step="0.01" inputmode="decimal">
+        </div>
+        <div class="field checkbox-field">
+          <input id="eventVerified" name="verified" type="checkbox">
+          <label for="eventVerified">Marcar como verificado (demo)</label>
+        </div>
+        <div class="modal-actions span2">
+          <button class="button secondary" data-close type="button">Cancelar</button>
+          <button class="button primary" type="submit">Agregar evento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Propuesta 02 · Centro operativo · CarIs RD</title>
+  <link rel="stylesheet" href="proposals.css">
+</head>
+<body class="ops">
+  <a class="skip" href="#content">Saltar al contenido</a>
+  <div class="layout">
+    <header class="top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>CarIs RD<small>Centro de control vehicular</small></span>
+      </div>
+      <nav aria-label="Secciones">
+        <a href="../../wwwroot/index.html" aria-current="page">Resumen</a>
+        <a href="../../wwwroot/index.html">Vehículos</a>
+        <a href="../../wwwroot/index.html">Expediente</a>
+      </nav>
+      <a class="action" href="../../wwwroot/index.html">Registrar vehículo</a>
+    </header>
+
+    <main id="content">
+      <header class="hero">
+        <div>
+          <span class="eyebrow">Estado de la operación</span>
+          <h1>Control del historial vehicular</h1>
+          <p>Indicadores, expedientes recientes y actividad en una vista compacta.</p>
+        </div>
+        <span class="status">Sistema operativo</span>
+      </header>
+
+      <div class="ops-layout">
+        <section class="panel stats" aria-label="Indicadores principales">
+          <div class="stat"><span>Vehículos</span><strong>3</strong><span>Registrados</span></div>
+          <div class="stat"><span>Verificados</span><strong>2</strong><span>Validados</span></div>
+          <div class="stat"><span>Incidentes</span><strong>1</strong><span>Por revisar</span></div>
+          <div class="stat"><span>Registros</span><strong>6</strong><span>Históricos</span></div>
+        </section>
+
+        <section class="panel" aria-labelledby="ops-vehicles">
+          <div class="panel-head">
+            <h2 id="ops-vehicles">Expedientes recientes</h2>
+            <a class="subtle-link" href="../../wwwroot/index.html">Abrir listado</a>
+          </div>
+          <a class="vehicle-row" href="../../wwwroot/index.html">
+            <span><span class="vehicle-id">A123456</span><span class="vehicle-name">1989 Toyota Supra</span><span class="vehicle-meta">JT2MA70L0H0123456 · 142,500 km · 3 eventos</span></span>
+            <span class="status">Verificado</span>
+          </a>
+          <a class="vehicle-row" href="../../wwwroot/index.html">
+            <span><span class="vehicle-id">G654321</span><span class="vehicle-name">2018 Honda Accord</span><span class="vehicle-meta">1HGCM82633A004352 · 88,400 km · 2 eventos</span></span>
+            <span class="status">Verificado</span>
+          </a>
+        </section>
+
+        <section class="panel" aria-labelledby="ops-activity">
+          <div class="panel-head"><h2 id="ops-activity">Últimos eventos</h2></div>
+          <div class="timeline">
+            <article class="event"><strong>Inspección preventiva</strong><span>1989 Toyota Supra</span><span>08 may 2026 · AutoCheck RD</span></article>
+            <article class="event"><strong>Póliza renovada</strong><span>2018 Honda Accord</span><span>10 ene 2026 · Seguros Horizonte</span></article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
