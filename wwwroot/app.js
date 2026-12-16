@@ -1,6 +1,8 @@
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 
+const verificationLabel = marked => marked ? 'Marcado como verificado' : 'Sin verificar';
+
 let selectedId = null;
 let lastFocusedElement = null;
 let toastTimer = null;
@@ -163,10 +165,10 @@ function emptyMarkup(title, message) {
 }
 
 function vehicleCard(vehicle) {
-    const status = vehicle.verified ? 'Verificado' : 'Pendiente';
+    const status = verificationLabel(vehicle.verified);
     return `
         <article class="vehicle-card" data-id="${escapeHtml(vehicle.id)}" role="button" tabindex="0"
-            aria-label="Abrir expediente de ${escapeHtml(vehicle.year)} ${escapeHtml(vehicle.make)} ${escapeHtml(vehicle.model)}, placa ${escapeHtml(vehicle.plate)}">
+            aria-label="Abrir expediente de ${escapeHtml(vehicle.year)} ${escapeHtml(vehicle.make)} ${escapeHtml(vehicle.model)}, placa ${escapeHtml(vehicle.plate)}. ${status}">
             <div class="vehicle-main">
                 <span class="plate">${escapeHtml(vehicle.plate)}</span>
                 <span class="vehicle-name">${escapeHtml(vehicle.year)} ${escapeHtml(vehicle.make)} ${escapeHtml(vehicle.model)}</span>
@@ -211,7 +213,7 @@ async function loadDashboard() {
 
         const metrics = [
             ['Vehículos', dashboard.vehicles, 'Expedientes registrados'],
-            ['Verificados', dashboard.verified, 'Con evidencia validada'],
+            ['Marcados como verificados', dashboard.verified, 'Expedientes'],
             ['Incidentes y reclamos', dashboard.incidents, 'Señales para revisar'],
             ['Registros históricos', dashboard.records, 'Eventos documentados']
         ];
@@ -299,7 +301,7 @@ async function loadDetail(id) {
                             <span class="timeline-title">${escapeHtml(event.title)}</span>
                             <span class="timeline-meta">${escapeHtml(eventTypeLabel(event.type))}</span>
                         </div>
-                        <span class="badge ${event.verified ? '' : 'warn'}">${event.verified ? 'Verificado' : 'Pendiente'}</span>
+                        <span class="badge ${event.verified ? '' : 'warn'}">${verificationLabel(event.verified)}</span>
                     </div>
                     <p class="timeline-description">${escapeHtml(event.description)}</p>
                     <span class="timeline-meta">${date(event.date)} · ${escapeHtml(event.provider)} · ${event.mileage.toLocaleString('es-DO')} km · ${money(event.cost)}</span>
@@ -312,7 +314,7 @@ async function loadDetail(id) {
                     <h2>${escapeHtml(vehicle.vin)}</h2>
                     <div class="detail-summary">${escapeHtml(vehicle.ownerName)} · ${escapeHtml(vehicle.color)} · ${vehicle.mileage.toLocaleString('es-DO')} km</div>
                 </div>
-                <span class="badge ${vehicle.verified ? '' : 'warn'}">${vehicle.verified ? 'Expediente verificado' : 'Validación pendiente'}</span>
+                <span class="badge ${vehicle.verified ? '' : 'warn'}">${verificationLabel(vehicle.verified)}</span>
             </section>
             <section class="panel" aria-labelledby="timeline-title">
                 <div class="panel-head">
